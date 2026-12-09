@@ -38,6 +38,12 @@ AI agents, agentic AI, LangGraph, LangChain, retrieval-augmented generation (RAG
 - Cinematic Studio (idea to short film on an 8 GB GPU): https://github.com/abuzar18/cinematic-studio
 - Production AI Notes (runnable scripts behind the numbers in my writing): https://github.com/abuzar18/production-ai-notes
 
+## More production work (no public case study; client names confidential)
+- Enterprise research and enrichment (Rolustech): executive biographies, investment intelligence and earnings-call analysis from web research, with source traceability and token-cost telemetry
+- AI profile enrichment with web verification (Rolustech): LLM profile summaries for financial-services professionals, each claim checked against the web, with LLM-as-judge prompt tuning and freshness checks
+- LLM-as-judge evaluation pipeline for chatbot quality (Rolustech, proof of concept): YAML rubrics, a strict judge output schema, connectors for S3, a database, Salesforce and CloudWatch
+- Azure-to-AWS backend migration and an Amazon Bedrock agent with a knowledge base over internal documentation (Rolustech)
+
 ## Case studies
 - [Applied AI R&D: research lab to measured prototypes](https://abuzar18.github.io/applied-ai-research/)
 - [All case studies](https://abuzar18.github.io/projects/)
