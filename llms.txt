@@ -34,6 +34,8 @@ AI agents, agentic AI, LangGraph, LangChain, retrieval-augmented generation (RAG
 - Agentic AI Control Plane: https://github.com/abuzar18/agentic-ai-control-plane
 - AWS MLOps Reference Platform: https://github.com/abuzar18/aws-mlops-reference-platform
 - Production AI Systems Blueprint: https://github.com/abuzar18/production-ai-systems-blueprint
+- AI Workbench (voice and text agent that drives local AI tools): https://github.com/abuzar18/ai-workbench
+- Cinematic Studio (idea to short film on an 8 GB GPU): https://github.com/abuzar18/cinematic-studio
 - Production AI Notes (runnable scripts behind the numbers in my writing): https://github.com/abuzar18/production-ai-notes
 
 ## Case studies
@@ -44,6 +46,8 @@ AI agents, agentic AI, LangGraph, LangChain, retrieval-augmented generation (RAG
 - [30x faster matching over 1.24M records on AWS](https://abuzar18.github.io/projects/serverless-matching-30x/)
 - [Meeting-intelligence automation with Azure OpenAI and Salesforce](https://abuzar18.github.io/projects/meeting-intelligence-automation/)
 - [Llama Agentic RAG (open source)](https://abuzar18.github.io/projects/llama-agentic-rag/)
+- [AI Workbench: one assistant for a desktop's AI tools](https://abuzar18.github.io/projects/ai-workbench/)
+- [Cinematic Studio: idea to short film on an 8 GB GPU](https://abuzar18.github.io/projects/cinematic-studio/)
 - [Hire Abuzar: services and FAQ](https://abuzar18.github.io/hire-ai-engineer/)
 
 ## Writing

@@ -346,7 +346,42 @@
 
         <article class="project reveal">
           <div class="project-main">
-            <div class="project-number">02 / AGENT SAFETY</div>
+            <div class="project-number">02 / AGENT ORCHESTRATION</div>
+            <h3>AI Workbench</h3>
+            <p>A voice and text assistant that drives local AI tools on one Windows machine. Requests go to the cheapest path that can handle them, from rules with no model call up to a planner, parallel specialists and a reviewer. Every task runs in its own process, and small local models get structured outputs, tool filtering and evals so they can be trusted with real tools.</p>
+            <ul class="tag-list"><li>AI agents</li><li>Ollama</li><li>MCP</li><li>Evals</li></ul>
+            <a class="text-link" href="projects/ai-workbench/">Read the case study <span>&rarr;</span></a> <a class="text-link" href="https://github.com/abuzar18/ai-workbench" target="_blank" rel="noreferrer">Inspect repository <span>↗</span></a>
+          </div>
+          <div class="mini-console" aria-hidden="true">
+            <div class="console-title"><span></span>dispatch.route</div>
+            <p><i>1</i> rule skill, no model</p>
+            <p><i>2</i> learned skill</p>
+            <p><i>3</i> build skill once</p>
+            <p><i>4</i> quick reply</p>
+            <p><i>5</i> <b>agent job, own process</b></p>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-main">
+            <div class="project-number">03 / MULTI-MODEL PIPELINE</div>
+            <h3>Cinematic Studio</h3>
+            <p>The orchestration layer that turns an idea into a short film on an 8 GB GPU: an LLM writer with a four-provider fallback chain, renders that resume after a crash, and face checks that measure why identity drifts between shots and fix the cause instead of re-rolling.</p>
+            <ul class="tag-list"><li>Python</li><li>LTX-2.5</li><li>LLM review</li><li>ComfyUI</li></ul>
+            <a class="text-link" href="projects/cinematic-studio/">Read the case study <span>&rarr;</span></a> <a class="text-link" href="https://github.com/abuzar18/cinematic-studio" target="_blank" rel="noreferrer">Inspect repository <span>↗</span></a>
+          </div>
+          <div class="mini-console" aria-hidden="true">
+            <div class="console-title"><span></span>fixer.check</div>
+            <p><i>shot</i> s01_004</p>
+            <p><i>cause</i> opening frame</p>
+            <p><i>action</i> rewrite one shot</p>
+            <p><i>story check</i> <b>12 → 0 failing</b></p>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-main">
+            <div class="project-number">04 / AGENT SAFETY</div>
             <h3>Agentic AI Control Plane</h3>
             <p>A business-agent safety layer with risk policies, human approval gates, idempotent execution and typed audit events.</p>
             <ul class="tag-list"><li>Agentic AI</li><li>Human-in-the-loop</li><li>FastAPI</li><li>Docker</li></ul>
@@ -363,7 +398,7 @@
 
         <article class="project reveal">
           <div class="project-main">
-            <div class="project-number">03 / MODEL OPERATIONS</div>
+            <div class="project-number">05 / MODEL OPERATIONS</div>
             <h3>AWS MLOps Reference Platform</h3>
             <p>Release promotion gates, drift measurement, immutable artifacts, inference health checks and core AWS infrastructure as code.</p>
             <ul class="tag-list"><li>AWS</li><li>CloudFormation</li><li>Drift detection</li><li>CI/CD</li></ul>
@@ -380,7 +415,7 @@
 
         <article class="project reveal">
           <div class="project-main">
-            <div class="project-number">04 / GROUNDED RAG</div>
+            <div class="project-number">06 / GROUNDED RAG</div>
             <h3>Llama Agentic RAG</h3>
             <p>Self-correcting RAG on local Llama models: relevance grading, query rewrite, cited answers and a groundedness check that turns unsupported answers into &ldquo;I don&rsquo;t know&rdquo;. Ships with an LLM-as-judge evaluation harness, a FastAPI service and an MCP server.</p>
             <ul class="tag-list"><li>LangGraph</li><li>Ollama</li><li>MCP</li><li>Evals</li></ul>
@@ -397,7 +432,7 @@
 
         <article class="project reveal">
           <div class="project-main">
-            <div class="project-number">05 / CHECKABLE NUMBERS</div>
+            <div class="project-number">07 / CHECKABLE NUMBERS</div>
             <h3>Production AI Notes</h3>
             <p>The runnable scripts behind the numbers in my writing: how agent context cost grows with steps, what parallel fan-out does to tail latency, how wide an eval pass rate really is, and when long-context pricing doubles a call. Every figure can be rerun.</p>
             <ul class="tag-list"><li>Python</li><li>Agent cost</li><li>Latency</li><li>Evals</li></ul>
