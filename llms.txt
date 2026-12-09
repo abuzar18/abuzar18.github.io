@@ -44,6 +44,12 @@ AI agents, agentic AI, LangGraph, LangChain, retrieval-augmented generation (RAG
 - LLM-as-judge evaluation pipeline for chatbot quality (Rolustech, proof of concept): YAML rubrics, a strict judge output schema, connectors for S3, a database, Salesforce and CloudWatch
 - Azure-to-AWS backend migration and an Amazon Bedrock agent with a knowledge base over internal documentation (Rolustech)
 
+## Site sections
+- [About: experience, credentials, lessons from production work](https://abuzar18.github.io/about/)
+- [CV as a web page (same content as the PDF)](https://abuzar18.github.io/cv/)
+- [Open source: what each public repository does](https://abuzar18.github.io/open-source/)
+- [Work with me: services, process, deliverables and FAQ](https://abuzar18.github.io/hire-ai-engineer/)
+
 ## Case studies
 - [Applied AI R&D: research lab to measured prototypes](https://abuzar18.github.io/applied-ai-research/)
 - [All case studies](https://abuzar18.github.io/projects/)
