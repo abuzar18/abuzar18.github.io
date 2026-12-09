@@ -64,16 +64,17 @@ AI agents, agentic AI, LangGraph, LangChain, retrieval-augmented generation (RAG
 - [Rank-aware repricing engine for a live marketplace store](https://abuzar18.github.io/projects/marketplace-repricing-engine/)
 - [Hire Abuzar: services and FAQ](https://abuzar18.github.io/hire-ai-engineer/)
 
-## Writing
+## Writing (original on this site; copies on DEV, Medium and Hashnode point back here)
+- [Keeping 25 RAG Assistants Current: Sync Is the Part Nobody Demos](https://abuzar18.github.io/blog/keeping-rag-indexes-current/) (2026-12-09). Copies: https://dev.to/abuzar18/keeping-25-rag-assistants-current-sync-is-the-part-nobody-demos-elb | https://medium.com/@abuzarzulfiqar18/keeping-25-rag-assistants-current-sync-is-the-part-nobody-demos-48f09ba81fe2 | https://abuzar18.hashnode.dev/keeping-25-rag-assistants-current-sync-is-the-part-nobody-demos
+- [Three Years of Shipping Production AI: What I Built, What Got Hard, What I Learned](https://abuzar18.github.io/blog/three-years-production-ai/) (2026-11-27). Copies: https://dev.to/abuzar18/three-years-of-shipping-production-ai-what-i-built-what-got-hard-what-i-learned-47g0 | https://medium.com/@abuzarzulfiqar18/three-years-of-shipping-production-ai-what-i-built-what-got-hard-what-i-learned-b706564653c9 | https://abuzar18.hashnode.dev/three-years-of-shipping-production-ai-what-i-built-what-got-hard-what-i-learned
+- [Five Ways an Unreviewed AI Architecture Breaks in Production](https://abuzar18.github.io/blog/ai-architecture-review-failure-modes/) (2026-11-27). Copies: https://dev.to/abuzar18/five-ways-an-unreviewed-ai-architecture-breaks-in-production-38gi | https://medium.com/@abuzarzulfiqar18/five-ways-an-unreviewed-ai-architecture-breaks-in-production-91efd6d99db8 | https://abuzar18.hashnode.dev/five-ways-an-unreviewed-ai-architecture-breaks-in-production
+- [From 126 Seconds to 4: The Unglamorous Fix Behind a 30x Speedup](https://abuzar18.github.io/blog/126-seconds-to-4-postgres-lambda-sqs/) (2026-11-26). Copies: https://dev.to/abuzar18/from-126-seconds-to-4-the-unglamorous-fix-behind-a-30x-speedup-38b7 | https://medium.com/@abuzarzulfiqar18/from-126-seconds-to-4-the-unglamorous-fix-behind-a-30x-speedup-afd1bf2928fa | https://abuzar18.hashnode.dev/from-126-seconds-to-4-the-unglamorous-fix-behind-a-30x-speedup
+- [Building a RAG System That Says “I Don't Know”: Self-Correcting RAG with Llama 3.1 and LangGraph](https://abuzar18.github.io/blog/self-correcting-rag-llama-langgraph/) (2026-11-23). Copies: https://dev.to/abuzar18/building-a-rag-system-that-says-i-dont-know-self-correcting-rag-with-llama-31-and-langgraph-h85 | https://medium.com/@abuzarzulfiqar18/building-a-rag-system-that-says-i-dont-know-self-correcting-rag-with-llama-3-1-and-langgraph-e718bba03d8e | https://abuzar18.hashnode.dev/building-a-rag-system-that-says-i-don-t-know-self-correcting-rag-with-llama-3-1-and-langgraph
 - [All writing](https://abuzar18.github.io/blog/)
-- [Keeping 25 RAG Assistants Current: Sync Is the Part Nobody Demos](https://abuzar18.github.io/blog/keeping-rag-indexes-current/)
-- [Five Ways an Unreviewed AI Architecture Breaks in Production](https://abuzar18.github.io/blog/ai-architecture-review-failure-modes/)
-- [Three Years of Shipping Production AI](https://abuzar18.github.io/blog/three-years-production-ai/)
-- [Building a RAG System That Says "I Don't Know"](https://abuzar18.github.io/blog/self-correcting-rag-llama-langgraph/)
-- [From 126 Seconds to 4: The Unglamorous Fix Behind a 30x Speedup](https://abuzar18.github.io/blog/126-seconds-to-4-postgres-lambda-sqs/)
 
 ## Other profiles
 - DEV: https://dev.to/abuzar18
 - Medium: https://medium.com/@abuzarzulfiqar18
 - Hashnode: https://abuzar18.hashnode.dev/
 - Kaggle: https://www.kaggle.com/abuzarzulfiqar
+- YouTube (introduction video): https://www.youtube.com/watch?v=foJ8B4SAupw
