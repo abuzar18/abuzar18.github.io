@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keeping 25 RAG Assistants Current: Sync Is the Part Nobody Demos | Abuzar Zulfiqar</title>
+  <meta name="description" content="Why index sync matters more than retrieval tuning across 25+ policy RAG assistants: upsert-only leaves 8% stale vectors, hash diff with deletes costs 1.2% of a full rebuild, and chunk boundaries decide re-embedding.">
+  <meta name="author" content="Abuzar Zulfiqar">
+  <meta name="theme-color" content="#07110f">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://abuzar18.github.io/blog/keeping-rag-indexes-current/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Keeping 25 RAG Assistants Current: Sync Is the Part Nobody Demos | Abuzar Zulfiqar">
+  <meta property="og:description" content="Why index sync matters more than retrieval tuning across 25+ policy RAG assistants: upsert-only leaves 8% stale vectors, hash diff with deletes costs 1.2% of a full rebuild, and chunk boundaries decide re-embedding.">
+  <meta property="og:url" content="https://abuzar18.github.io/blog/keeping-rag-indexes-current/">
+  <meta property="og:image" content="https://abuzar18.github.io/assets/og-abuzar-zulfiqar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/pages.css?v=20261127-1">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Keeping 25 RAG Assistants Current: Sync Is the Part Nobody Demos", "description": "Why index sync matters more than retrieval tuning across 25+ policy RAG assistants: upsert-only leaves 8% stale vectors, hash diff with deletes costs 1.2% of a full rebuild, and chunk boundaries decide re-embedding.", "url": "https://abuzar18.github.io/blog/keeping-rag-indexes-current/", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Person", "@id": "https://abuzar18.github.io/#person", "name": "Abuzar Zulfiqar", "url": "https://abuzar18.github.io/"}, "keywords": "rag, vector index, ingestion, embeddings, chunking", "image": "https://abuzar18.github.io/assets/og-abuzar-zulfiqar.jpg", "mainEntityOfPage": "https://abuzar18.github.io/blog/keeping-rag-indexes-current/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abuzar18.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://abuzar18.github.io/blog/"}, {"@type": "ListItem", "position": 3, "name": "Keeping 25 RAG assistants current", "item": "https://abuzar18.github.io/blog/keeping-rag-indexes-current/"}]}, {"@type": "Person", "@id": "https://abuzar18.github.io/#person", "name": "Abuzar Zulfiqar", "url": "https://abuzar18.github.io/"}]}</script>
+</head>
+<body>
+  <header class="pg-header">
+    <a class="pg-brand" href="../../"><span class="pg-mark">AZ</span> Abuzar Zulfiqar</a>
+    <nav aria-label="Primary">
+      <a href="../../projects/">Case studies</a>
+      <a href="../../blog/">Writing</a>
+      <a href="../../hire-ai-engineer/">Hire</a>
+      <a class="pg-cta" href="mailto:abuzarzulfiqar18@gmail.com">Get in touch ↗</a>
+    </nav>
+  </header>
+  <main class="pg-main">
+    <article class="pg-article pg-prose">
+      <p class="pg-kicker">Writing · 2026-12-09</p>
+      <h1>Keeping 25 RAG Assistants Current: Sync Is the Part Nobody Demos</h1>
+      <p class="pg-meta">By <a href="../../">Abuzar Zulfiqar</a> · 2026-12-09</p>
+<p>Most RAG writing is about retrieval quality: chunk size, rerankers, hybrid search. Those matter. But when I led delivery of more than 25 policy-focused RAG assistants, the work that mattered most was less glamorous. It was keeping each index in step with documents that kept changing.</p>
+<p>A policy assistant that cites last quarter's version of a rule is worse than no assistant. It sounds confident, it shows a source, and the source is real. It is just out of date.</p>
+<p>So here is the part of RAG I think gets too little attention: sync.</p>
+<h2>The index is a copy, and copies drift</h2>
+<p>A vector index is a derived copy of your documents. Every time a document is edited, replaced or withdrawn, the copy is wrong until something fixes it. Before we automated ingestion, that something was a person re-running a refresh. With one assistant that is a chore. With 25, each scoped to its own policy domain, it does not scale.</p>
+<p>What we built instead was one ingestion path, reused across every assistant: ETL, chunking, embedding and index sync running on Kubernetes, so an updated document reached its assistant without anyone touching it. Each new assistant became configuration rather than a new build. That is where most of the roughly 90% cut in manual knowledge-refresh work came from.</p>
+<p>The design questions inside that path are where teams get it wrong, so I wrote a small simulation to put numbers on them.</p>
+<h2>Three ways to sync, one of them quietly wrong</h2>
+<p>The setup: 5,000 documents of about 12 chunks each. Every week 3% of documents get edited, 0.5% get removed and new ones arrive at 1% of the starting corpus. Twelve weeks. These rates are assumptions; change them in the script.</p>
+<p>Three strategies:</p>
+<ul>
+<li><strong>Full rebuild.</strong> Re-embed everything every week.</li>
+<li><strong>Upsert only.</strong> Re-embed the chunks of edited and new documents, write them, never delete.</li>
+<li><strong>Hash diff.</strong> Hash each chunk, embed only chunks whose hash is new, and delete vectors whose source chunk no longer exists.</li>
+</ul>
+<p>What the script printed:</p>
+<pre><code>strategy  chunks embedded  vs full  stale vectors  stale share
+full              743,280  100.0%              0        0.0%
+upsert             29,340    3.9%          5,493        8.0%
+diff                9,045    1.2%              0        0.0%
+</code></pre>
+<p>Full rebuild is correct and does about 80 times the embedding work of the diff. Fine for a small corpus, expensive and slow for a large one, and the slowness is its own staleness: if a rebuild takes hours, it runs less often.</p>
+<p>Upsert only is the one to watch. It is cheap, it is what many quick ingestion scripts do, and after twelve weeks 8% of the vectors in the index point at text that no longer exists: old versions of edited paragraphs and every chunk of every withdrawn document. Nothing errors. And an old version of a paragraph is usually a near-duplicate of the new one, so when the new one ranks well, the old one ranks right next to it.</p>
+<p>Hash diff does the least work and keeps the index exactly equal to the corpus. The only extra machinery is a stored hash per chunk and a delete step.</p>
+<h2>Deletes are a feature, not cleanup</h2>
+<p>The lesson I would put first: treat deletion as a first-class event in the pipeline. A withdrawn policy is the most dangerous thing to leave in a policy index, because the reason it was withdrawn is usually that it is now wrong.</p>
+<p>In practice that means every vector carries its source document ID and version, ingestion compares what the source says exists against what the index holds, and anything the source no longer has gets removed in the same run. If your vector store makes deletes awkward, that is a design constraint to solve early, not a ticket for later.</p>
+<h2>Chunk boundaries decide how much you re-embed</h2>
+<p>The second finding is about chunking. Hash diffing only saves work if an edit changes few chunks.</p>
+<p>With fixed-size windows, inserting a single sentence shifts every boundary after it. In the simulation, one 40-token insertion into a 6,000-token document chunked at 500 tokens forced 7.5 of 12 chunks to be re-embedded on average. With chunks that follow the document's own structure, headings and paragraphs, the same edit touches one chunk.</p>
+<p>So structure-aware chunking is not only a retrieval quality choice. It is what makes incremental sync cheap, and cheap sync is what lets you run it often.</p>
+<h2>What I would check in any RAG system</h2>
+<p>If I am reviewing a RAG system someone else built, these are the questions I ask about sync before anything about retrieval:</p>
+<ol>
+<li>When a source document changes, how long until the assistant answers from the new version? Is that measured, or assumed?</li>
+<li>When a document is withdrawn, what removes its vectors?</li>
+<li>Does every vector know which document and version it came from?</li>
+<li>Does a one-line edit re-embed one chunk or half the document?</li>
+<li>Is ingestion one shared pipeline, or a script per assistant?</li>
+</ol>
+<p>The last one is what made 25 assistants manageable. Problems get fixed once, in one place, instead of 25 slightly different times.</p>
+<p>Retrieval tuning gets the attention because it shows up in demos. Sync shows up months later, when someone asks why the assistant quoted a rule that has since changed.</p>
+<p>The simulation is in <a href="https://github.com/abuzar18/production-ai-notes/tree/main/rag-index-sync">production-ai-notes/rag-index-sync</a>. It is a simulation with stated assumptions, not a benchmark of any vector store. The case study behind it is <a href="https://abuzar18.github.io/projects/policy-rag-assistants/">here</a>.</p>
+<hr />
+<p><em>Also on <a href="https://dev.to/abuzar18" rel="me">DEV</a>, <a href="https://abuzar18.hashnode.dev/" rel="me">Hashnode</a> and <a href="https://medium.com/@abuzarzulfiqar18" rel="me">Medium</a>. More case studies at <a href="https://abuzar18.github.io/projects/">abuzar18.github.io</a>.</em></p>
+    </article>
+  </main>
+  <footer class="pg-footer">
+    <p>Abuzar Zulfiqar · AI/ML Engineer · Lahore, Pakistan · open to relocation</p>
+    <p><a href="https://github.com/abuzar18" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/abuzar-zulfiqar/" rel="me">LinkedIn</a> · <a href="https://www.upwork.com/freelancers/abuzarz4" rel="me">Upwork</a> · <a href="https://dev.to/abuzar18" rel="me">DEV</a> · <a href="https://medium.com/@abuzarzulfiqar18" rel="me">Medium</a> · <a href="https://abuzar18.hashnode.dev/" rel="me">Hashnode</a> · <a href="mailto:abuzarzulfiqar18@gmail.com">abuzarzulfiqar18@gmail.com</a> · <a href="../../assets/Abuzar-Zulfiqar-CV.pdf">CV (PDF)</a></p>
+  </footer>
+</body>
+</html>
