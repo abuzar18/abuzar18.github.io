@@ -35,15 +35,18 @@ jobs:
       - name: Compile LaTeX
         uses: xu-cheng/latex-action@v4
         with:
-          root_file: main.tex
+          root_file: |
+            main.tex
+            main-photo.tex
           working_directory: cv
 
       - name: Publish PDF to the site
         run: |
           cp cv/main.pdf assets/Abuzar-Zulfiqar-CV.pdf
+          cp cv/main-photo.pdf assets/Abuzar-Zulfiqar-CV-photo.pdf
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/Abuzar-Zulfiqar-CV.pdf
+          git add assets/Abuzar-Zulfiqar-CV.pdf assets/Abuzar-Zulfiqar-CV-photo.pdf
           if git diff --cached --quiet; then
             echo "CV PDF unchanged."
           else
