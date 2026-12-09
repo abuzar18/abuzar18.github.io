@@ -1,5 +1,5 @@
 % =====================================================================
-% Abuzar Zulfiqar - AI/ML Engineer CV (v4, Nov 2026)
+% Abuzar Zulfiqar - AI/ML Engineer CV (v5, Dec 2026: commercial projects restored)
 % TWO VERSIONS FROM ONE SOURCE:
 %   main.tex       -> no photo: US / UK / EU recruiters and ATS (assets/Abuzar-Zulfiqar-CV.pdf)
 %   main-photo.tex -> with photo: Pakistan / Gulf clients who expect one (assets/Abuzar-Zulfiqar-CV-photo.pdf)
@@ -147,6 +147,7 @@ observability and cost control.
   \item Owned LLM research and enrichment pipelines for executive biographies, investment intelligence and earnings-call analysis: search orchestration, content extraction and source-aware synthesis into schema-validated JSON/HTML synced to the CRM.
   \item Designed meeting-intelligence automation: FastAPI services schedule meeting bots, ingest recording and transcript webhooks into S3, generate Azure OpenAI summaries and action items, and sync results to \textbf{Salesforce}.
   \item Hardened pipelines with authentication, signed requests, idempotency, deduplication, retries with exponential backoff and replay-safe recovery; managed database load with PgBouncer and worker concurrency limits.
+  \item Migrated a FastAPI backend from Azure to AWS (API Gateway, Lambda, S3) and built an Amazon Bedrock agent with a knowledge base over internal Markdown documentation, served through a Lambda Function URL with streaming responses.
   \item Ran CI/CD for tests, migrations, Terraform infrastructure and deployments; added structured logging, CloudWatch monitoring and per-request LLM token, cost and latency telemetry (including corrected reasoning-token billing).
 \end{itemize}
 \stack{Python, FastAPI, Azure OpenAI, PostgreSQL, PgBouncer, AWS Lambda/SQS/S3/API Gateway, Terraform, Salesforce}
@@ -162,6 +163,57 @@ observability and cost control.
 \end{itemize}
 \stack{Python, LangChain, LangGraph, GPT-4, Llama, Azure OpenAI, Pinecone, Redis, PandasAI, FastAPI, Kubernetes}
 
+% =========================== COMMERCIAL PROJECTS ===========================
+\section*{Selected Commercial Projects}
+\newcommand{\project}[3]{{\bfseries #1}\hfill{\color{accent2}\bfseries #2}\par{\color{muted}\small\itshape #3}\par}
+
+\project{AWS Data Pipeline \& Database Optimization}{Rolustech}{\href{https://abuzar18.github.io/projects/serverless-matching-30x/}{Case study}}
+\begin{itemize}
+  \item Replaced sequential scans in career matching with normalized, indexed PostgreSQL queries and event-driven API Gateway, Lambda and SQS processing, offloading large payloads to S3: p50 fell from about 126\,s to 4\,s across 1.24M records.
+  \item Added deduplication, replay-safe execution, failure recovery and Terraform concurrency limits; routed runtime traffic through PgBouncer while keeping direct PostgreSQL access for controlled migrations; monitored latency and errors in CloudWatch.
+\end{itemize}
+\vspace{2pt}
+\project{Agentic Insurance-Appeal Generation}{OptimusFox}{\href{https://abuzar18.github.io/projects/insurance-appeal-agent/}{Case study}}
+\begin{itemize}
+  \item LangGraph workflow that ingests case documents, extracts facts, retrieves relevant policy clauses through RAG and uses tools to produce citation-grounded appeal drafts with Azure OpenAI.
+  \item Validated JSON against defined schemas before DOCX/PDF generation and e-signature handoff; PHI/PII redaction, audit logs, prompt/model versioning, retries and idempotency for privacy-sensitive documents.
+\end{itemize}
+\vspace{2pt}
+\project{Meeting Intelligence \& CRM Automation}{Rolustech}{\href{https://abuzar18.github.io/projects/meeting-intelligence-automation/}{Case study}}
+\begin{itemize}
+  \item FastAPI services that schedule automated meeting bots, ingest recording and transcript webhooks, persist media in S3, generate Azure OpenAI summaries and action items, and sync results to Salesforce.
+  \item Secured with authentication, signed requests and schema validation; idempotency, retries, exponential backoff and monitoring across media processing, AI generation and downstream delivery.
+\end{itemize}
+\vspace{2pt}
+\project{RAG Knowledge Assistants (25+)}{OptimusFox}{\href{https://abuzar18.github.io/projects/policy-rag-assistants/}{Case study}}
+\begin{itemize}
+  \item Policy-focused assistants built on automated ingestion and ETL, embedding generation and Pinecone index sync, with GPT-4/Llama retrieval and generation orchestrated in LangChain over enterprise knowledge.
+  \item Prompt routing and Redis caching cut latency and API cost; deployed on Kubernetes with automated content refresh so document updates reached retrieval without manual work.
+\end{itemize}
+\vspace{2pt}
+\project{Enterprise Research \& Enrichment}{Rolustech}{Executive biographies, investment intelligence, earnings-call analysis}
+\begin{itemize}
+  \item Owned research workflows that combine search orchestration, content extraction and source-aware LLM synthesis to turn web research into structured reports.
+  \item Evaluated prompts and generated JSON/HTML with source traceability for CRM sync; added centralized token and cost telemetry, including corrected reasoning-token billing, to track production inference spend.
+\end{itemize}
+\vspace{2pt}
+\project{AI Profile Enrichment with Web Verification}{Rolustech}{Financial services}
+\begin{itemize}
+  \item LLM pipeline that writes profile summaries for analysts and relationship managers at US financial-services firms, then verifies each claim against the web before it reaches users.
+  \item Tuned LLM-as-judge prompts iteratively and added freshness checks that flag stale profiles; the measured results backed a staged deployment recommendation.
+\end{itemize}
+\vspace{2pt}
+\project{LLM-as-Judge Evaluation Pipeline for Chatbot Quality}{Rolustech}{Proof of concept}
+\begin{itemize}
+  \item Automated scoring of production chatbot conversations so quality is measured across releases instead of spot-checked: YAML rubric configs, a strict judge output schema, and a connector layer pulling conversations and context from S3, a database, Salesforce and CloudWatch.
+\end{itemize}
+\vspace{2pt}
+\project{SAM BOT: Conversational Business Intelligence}{OptimusFox}{\href{https://abuzar18.github.io/projects/text-to-sql-bi-assistant/}{Case study}}
+\begin{itemize}
+  \item FastAPI service connecting Azure OpenAI and PandasAI to CSV, spreadsheet and database data; turns plain-language questions into tables, charts, trends, comparisons and executive summaries.
+  \item Improved text-to-SQL by encoding business logic in LLM instructions, so generated queries and dashboard calculations match the intended business rules.
+\end{itemize}
+
 % =========================== OPEN SOURCE ===========================
 \section*{Open Source, R\&D \& Writing}
 \begin{itemize}
@@ -169,7 +221,7 @@ observability and cost control.
   \item \href{https://abuzar18.github.io/projects/cinematic-studio/}{\textbf{Cinematic Studio}}: orchestration layer that turns an idea into a short film on an 8\,GB GPU, with a four-provider LLM writer fallback, crash-safe resumable renders and face-similarity measurements that traced identity drift to its causes; code checks on the shot plan cut failing shots from 12 of 18 to 0. \textit{Python (stdlib), LTX-2.5, ComfyUI, Claude, Gemini, Ollama; 209 tests.}
   \item \href{https://github.com/abuzar18/llama-agentic-rag}{\textbf{Llama Agentic RAG}}: self-correcting, citation-grounded RAG on local Llama with relevance grading, query rewrite, groundedness checks and an LLM-as-judge eval harness; FastAPI service and MCP server. \textit{LangGraph, LangChain, Ollama, FastAPI, Docker, CI.}
   \item \textbf{Reference systems:} \href{https://github.com/abuzar18/agentic-ai-control-plane}{Agentic AI Control Plane} (policy gates, human approval, idempotent execution, typed audit events), \href{https://github.com/abuzar18/aws-mlops-reference-platform}{AWS MLOps Reference Platform} (promotion gates, drift measurement, infrastructure as code) and \href{https://github.com/abuzar18/production-ai-systems-blueprint}{Production AI Systems Blueprint} (citation-verified workflows, health checks, observability). \textit{FastAPI, Docker, CloudFormation, CI/CD.}
-  \item \textbf{Technical writing:} \href{https://abuzar18.github.io/blog/}{five articles on production AI} (agent architecture failure modes, a 30$\times$ backend speedup, self-correcting RAG, index sync), also on \href{https://dev.to/abuzar18}{DEV}, \href{https://medium.com/@abuzarzulfiqar18}{Medium} and \href{https://abuzar18.hashnode.dev/}{Hashnode}; eight case studies at \href{https://abuzar18.github.io/projects/}{abuzar18.github.io/projects}.
+  \item \textbf{Technical writing:} \href{https://abuzar18.github.io/blog/}{five articles on production AI} (agent architecture failure modes, a 30$\times$ backend speedup, self-correcting RAG, index sync), also on \href{https://dev.to/abuzar18}{DEV}, \href{https://medium.com/@abuzarzulfiqar18}{Medium} and \href{https://abuzar18.hashnode.dev/}{Hashnode}; nine case studies at \href{https://abuzar18.github.io/projects/}{abuzar18.github.io/projects}.
 \end{itemize}
 
 % =========================== LEADERSHIP ===========================
