@@ -165,7 +165,7 @@ observability and cost control.
 
 % =========================== COMMERCIAL PROJECTS ===========================
 \section*{Selected Commercial Projects}
-\newcommand{\project}[3]{{\bfseries #1}\hfill{\color{accent2}\bfseries #2}\par{\color{muted}\small\itshape #3}\par}
+\newcommand{\project}[3]{{\bfseries #1}{\color{muted}\small\itshape~~·~~#3}\hfill{\color{accent2}\bfseries #2}\par}
 
 \project{AWS Data Pipeline \& Database Optimization}{Rolustech}{\href{https://abuzar18.github.io/projects/serverless-matching-30x/}{Case study}}
 \begin{itemize}
@@ -208,6 +208,11 @@ observability and cost control.
   \item Automated scoring of production chatbot conversations so quality is measured across releases instead of spot-checked: YAML rubric configs, a strict judge output schema, and a connector layer pulling conversations and context from S3, a database, Salesforce and CloudWatch.
 \end{itemize}
 \vspace{2pt}
+\project{n8n Web Monitoring Agent}{Workflow automation}{Scheduled, hands-off page monitoring}
+\begin{itemize}
+  \item n8n workflow that visits a list of web pages, scrolls them in a headless browser and extracts links and content, then sends each result to an in-house relevance API: relevant items trigger a call to the meeting bot or a database write for follow-up, the rest are skipped. Replaced manual page checking.
+\end{itemize}
+\vspace{2pt}
 \project{SAM BOT: Conversational Business Intelligence}{OptimusFox}{\href{https://abuzar18.github.io/projects/text-to-sql-bi-assistant/}{Case study}}
 \begin{itemize}
   \item FastAPI service connecting Azure OpenAI and PandasAI to CSV, spreadsheet and database data; turns plain-language questions into tables, charts, trends, comparisons and executive summaries.
@@ -220,6 +225,7 @@ observability and cost control.
   \item \href{https://abuzar18.github.io/projects/ai-workbench/}{\textbf{AI Workbench}}: voice and text agent for Windows that routes each request to the cheapest capable path (rules, learned skills, one agent, or a planner--specialist--reviewer team), runs every task in its own process, and makes small local models dependable with JSON-schema outputs, per-task tool filtering and an eval suite. 11 agents, 100+ tools, MCP connectors, 382 tests. \textit{Python, Ollama, MCP, Playwright, ComfyUI.}
   \item \href{https://abuzar18.github.io/projects/cinematic-studio/}{\textbf{Cinematic Studio}}: orchestration layer that turns an idea into a short film on an 8\,GB GPU, with a four-provider LLM writer fallback, crash-safe resumable renders and face-similarity measurements that traced identity drift to its causes; code checks on the shot plan cut failing shots from 12 of 18 to 0. \textit{Python (stdlib), LTX-2.5, ComfyUI, Claude, Gemini, Ollama; 209 tests.}
   \item \href{https://github.com/abuzar18/llama-agentic-rag}{\textbf{Llama Agentic RAG}}: self-correcting, citation-grounded RAG on local Llama with relevance grading, query rewrite, groundedness checks and an LLM-as-judge eval harness; FastAPI service and MCP server. \textit{LangGraph, LangChain, Ollama, FastAPI, Docker, CI.}
+  \item \textbf{Python ETL pipeline \& analytics dashboard} (demo, synthetic data): CSV and API ingestion, schema checks, incremental processing, error handling and scheduled jobs loading PostgreSQL, with SQL analytics, pipeline monitoring and FastAPI endpoints. \textit{Python, PostgreSQL, FastAPI, Docker, AWS.}
   \item \textbf{Reference systems:} \href{https://github.com/abuzar18/agentic-ai-control-plane}{Agentic AI Control Plane} (policy gates, human approval, idempotent execution, typed audit events), \href{https://github.com/abuzar18/aws-mlops-reference-platform}{AWS MLOps Reference Platform} (promotion gates, drift measurement, infrastructure as code) and \href{https://github.com/abuzar18/production-ai-systems-blueprint}{Production AI Systems Blueprint} (citation-verified workflows, health checks, observability). \textit{FastAPI, Docker, CloudFormation, CI/CD.}
   \item \textbf{Technical writing:} \href{https://abuzar18.github.io/blog/}{five articles on production AI} (agent architecture failure modes, a 30$\times$ backend speedup, self-correcting RAG, index sync), also on \href{https://dev.to/abuzar18}{DEV}, \href{https://medium.com/@abuzarzulfiqar18}{Medium} and \href{https://abuzar18.hashnode.dev/}{Hashnode}; nine case studies at \href{https://abuzar18.github.io/projects/}{abuzar18.github.io/projects}.
 \end{itemize}
