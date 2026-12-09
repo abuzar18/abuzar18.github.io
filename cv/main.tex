@@ -1,14 +1,14 @@
 % =====================================================================
 % Abuzar Zulfiqar - AI/ML Engineer CV (v4, Nov 2026)
-% ONE SWITCH, TWO VERSIONS:
-%   \showphototrue  -> client / CEO / Gulf & Pakistan version (with photo)
-%   \showphotofalse -> US / UK / EU recruiter & ATS version (no photo)
-% Built automatically by .github/workflows/build-cv.yml into assets/Abuzar-Zulfiqar-CV.pdf
+% TWO VERSIONS FROM ONE SOURCE:
+%   main.tex       -> no photo: US / UK / EU recruiters and ATS (assets/Abuzar-Zulfiqar-CV.pdf)
+%   main-photo.tex -> with photo: Pakistan / Gulf clients who expect one (assets/Abuzar-Zulfiqar-CV-photo.pdf)
+% Both are built by .github/workflows/build-cv.yml
 % =====================================================================
 \documentclass[a4paper,10pt]{article}
 
 \newif\ifshowphoto
-\showphototrue   % <-- change to \showphotofalse for the no-photo version
+\ifdefined\withphoto \showphototrue \else \showphotofalse \fi   % main-photo.tex defines \withphoto
 
 \usepackage[margin=1.5cm,top=1.2cm,bottom=1.4cm,footskip=16pt]{geometry}
 \usepackage[T1]{fontenc}
@@ -117,14 +117,14 @@
 % =========================== SUMMARY ===========================
 \section*{Summary}
 AI/ML engineer with \textbf{3+ years} taking Generative AI from prototype to production for enterprise
-knowledge, financial research and healthcare-insurance workflows, now delivering independently for startups and SMBs. Builds RAG assistants, agentic document
-workflows and LLM data pipelines with Python, FastAPI, LangGraph, Azure OpenAI and AWS, and focuses on what
+knowledge, financial research and healthcare-insurance workflows, now delivering independently for startups and SMBs. Builds AI agents and multi-agent workflows, RAG assistants
+and LLM data pipelines with Python, FastAPI, LangGraph, Azure OpenAI and AWS, and focuses on what
 keeps AI reliable and affordable in production: evaluation, grounding, PII redaction, idempotency,
 observability and cost control.
 
 % =========================== SKILLS ===========================
 \section*{Core Skills}
-\skill{Generative AI \& Agents}{LLMs (GPT-4, Azure OpenAI, Llama), LangGraph, LangChain, RAG, embeddings, tool calling, structured outputs, prompt engineering, human-in-the-loop agents, text-to-SQL, n8n}
+\skill{Generative AI \& Agents}{LLMs (GPT-4, Azure OpenAI, Llama), LangGraph, LangChain, RAG, embeddings, tool calling, structured outputs, prompt engineering, multi-agent orchestration, MCP, Ollama, human-in-the-loop agents, text-to-SQL, n8n}
 \skill{Backend \& Data}{Python, FastAPI, Pydantic, REST APIs, async processing, PostgreSQL, PgBouncer, Redis, SQL, Pandas, Pinecone, FAISS, ChromaDB}
 \skill{Cloud \& DevOps}{AWS (Lambda, SQS, S3, API Gateway, RDS, CloudWatch, CloudFormation), Azure, Docker, Kubernetes, Terraform, GitHub Actions, Azure DevOps, CI/CD}
 \skill{LLMOps / MLOps}{Evaluation harnesses, grounding checks, schema validation, prompt/model versioning, drift monitoring, release gates, PHI/PII redaction, audit logs, latency \& token-cost telemetry}
@@ -136,7 +136,7 @@ observability and cost control.
 \role{Independent AI Engineer -- AI Agents, RAG \& Automation}{Aug 2026 -- Present}{Self-employed (consulting \& own products)}{Remote}
 \begin{itemize}
   \item Build AI agents, RAG assistants and workflow automations for startups and SMBs, scoping each engagement from prototype to a measurable, production-ready deployment.
-  \item Packaged a reusable delivery standard (policy gates, human approval, idempotency, audit logging, testing and CI/CD) as open-source projects, led by a citation-grounded Llama RAG system with an evaluation harness (see Open Source).
+  \item Packaged a reusable delivery standard (policy gates, human approval, idempotency, audit logging, evals and CI/CD) as open-source reference systems, and built two larger R\&D systems: a multi-agent desktop assistant and a multi-model video pipeline (see Open Source).
   \item Run my own digital-goods e-commerce store alongside client work, including its automated repricing system: rank-based pricing engine, parallel price checks and a live dashboard (Node.js, Playwright).
 \end{itemize}
 \vspace{4pt}
@@ -163,13 +163,13 @@ observability and cost control.
 \stack{Python, LangChain, LangGraph, GPT-4, Llama, Azure OpenAI, Pinecone, Redis, PandasAI, FastAPI, Kubernetes}
 
 % =========================== OPEN SOURCE ===========================
-\section*{Open Source \& Writing}
+\section*{Open Source, R\&D \& Writing}
 \begin{itemize}
-  \item \href{https://github.com/abuzar18/llama-agentic-rag}{\textbf{Llama Agentic RAG}} (flagship): self-correcting, citation-grounded RAG on local Llama with relevance grading, query rewrite, groundedness checks and an LLM-as-judge eval harness; FastAPI service and MCP server. \textit{LangGraph, LangChain, Ollama, FastAPI, Docker, CI.}
-  \item \href{https://github.com/abuzar18/agentic-ai-control-plane}{\textbf{Agentic AI Control Plane}}: safe-agent architecture with policy gates, human approval, idempotent execution and typed audit events. \textit{Python, FastAPI, Docker, CI/CD.}
-  \item \href{https://github.com/abuzar18/aws-mlops-reference-platform}{\textbf{AWS MLOps Reference Platform}}: release promotion gates, drift measurement and infrastructure as code. \textit{FastAPI, CloudFormation, Docker, CI/CD.}
-  \item \href{https://github.com/abuzar18/production-ai-systems-blueprint}{\textbf{Production AI Systems Blueprint}}: citation-verified AI workflows with health checks, tests, observability and CI/CD. \textit{FastAPI, Docker, GitHub Actions.}
-  \item \textbf{Technical writing:} \href{https://abuzar18.github.io/blog/self-correcting-rag-llama-langgraph/}{Building a RAG System That Says ``I Don't Know''} and \href{https://abuzar18.github.io/blog/126-seconds-to-4-postgres-lambda-sqs/}{From 126 Seconds to 4}, also on \href{https://dev.to/abuzar18}{DEV}, \href{https://medium.com/@abuzarzulfiqar18}{Medium} and \href{https://abuzar18.hashnode.dev/}{Hashnode}; six case studies at \href{https://abuzar18.github.io/projects/}{abuzar18.github.io/projects}.
+  \item \href{https://abuzar18.github.io/projects/ai-workbench/}{\textbf{AI Workbench}}: voice and text agent for Windows that routes each request to the cheapest capable path (rules, learned skills, one agent, or a planner--specialist--reviewer team), runs every task in its own process, and makes small local models dependable with JSON-schema outputs, per-task tool filtering and an eval suite. 11 agents, 100+ tools, MCP connectors, 382 tests. \textit{Python, Ollama, MCP, Playwright, ComfyUI.}
+  \item \href{https://abuzar18.github.io/projects/cinematic-studio/}{\textbf{Cinematic Studio}}: orchestration layer that turns an idea into a short film on an 8\,GB GPU, with a four-provider LLM writer fallback, crash-safe resumable renders and face-similarity measurements that traced identity drift to its causes; code checks on the shot plan cut failing shots from 12 of 18 to 0. \textit{Python (stdlib), LTX-2.5, ComfyUI, Claude, Gemini, Ollama; 209 tests.}
+  \item \href{https://github.com/abuzar18/llama-agentic-rag}{\textbf{Llama Agentic RAG}}: self-correcting, citation-grounded RAG on local Llama with relevance grading, query rewrite, groundedness checks and an LLM-as-judge eval harness; FastAPI service and MCP server. \textit{LangGraph, LangChain, Ollama, FastAPI, Docker, CI.}
+  \item \textbf{Reference systems:} \href{https://github.com/abuzar18/agentic-ai-control-plane}{Agentic AI Control Plane} (policy gates, human approval, idempotent execution, typed audit events), \href{https://github.com/abuzar18/aws-mlops-reference-platform}{AWS MLOps Reference Platform} (promotion gates, drift measurement, infrastructure as code) and \href{https://github.com/abuzar18/production-ai-systems-blueprint}{Production AI Systems Blueprint} (citation-verified workflows, health checks, observability). \textit{FastAPI, Docker, CloudFormation, CI/CD.}
+  \item \textbf{Technical writing:} \href{https://abuzar18.github.io/blog/}{five articles on production AI} (agent architecture failure modes, a 30$\times$ backend speedup, self-correcting RAG, index sync), also on \href{https://dev.to/abuzar18}{DEV}, \href{https://medium.com/@abuzarzulfiqar18}{Medium} and \href{https://abuzar18.hashnode.dev/}{Hashnode}; eight case studies at \href{https://abuzar18.github.io/projects/}{abuzar18.github.io/projects}.
 \end{itemize}
 
 % =========================== LEADERSHIP ===========================
