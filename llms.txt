@@ -48,6 +48,7 @@ AI agents, agentic AI, LangGraph, LangChain, retrieval-augmented generation (RAG
 
 ## Writing
 - [All writing](https://abuzar18.github.io/blog/)
+- [Keeping 25 RAG Assistants Current: Sync Is the Part Nobody Demos](https://abuzar18.github.io/blog/keeping-rag-indexes-current/)
 - [Five Ways an Unreviewed AI Architecture Breaks in Production](https://abuzar18.github.io/blog/ai-architecture-review-failure-modes/)
 - [Three Years of Shipping Production AI](https://abuzar18.github.io/blog/three-years-production-ai/)
 - [Building a RAG System That Says "I Don't Know"](https://abuzar18.github.io/blog/self-correcting-rag-llama-langgraph/)
