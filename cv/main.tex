@@ -1,5 +1,5 @@
 % =====================================================================
-% Abuzar Zulfiqar - AI/ML Engineer CV (v5, Dec 2026: commercial projects restored)
+% Abuzar Zulfiqar - AI/ML Engineer CV (v6, Dec 2026: classic single-column layout, all v5 content kept)
 % TWO VERSIONS FROM ONE SOURCE:
 %   main.tex       -> no photo: US / UK / EU recruiters and ATS (assets/Abuzar-Zulfiqar-CV.pdf)
 %   main-photo.tex -> with photo: Pakistan / Gulf clients who expect one (assets/Abuzar-Zulfiqar-CV-photo.pdf)
@@ -13,9 +13,7 @@
 \usepackage[margin=1.5cm,top=1.2cm,bottom=1.4cm,footskip=16pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage[scaled=0.96]{helvet}
-\renewcommand{\familydefault}{\sfdefault}
+\usepackage{charter}
 \usepackage{microtype}
 \usepackage{ragged2e}
 \usepackage[dvipsnames]{xcolor}
@@ -31,11 +29,10 @@
 \pdfgentounicode=1
 \fi
 
-\definecolor{accent}{HTML}{173A52}
-\definecolor{accent2}{HTML}{2A7AB0}
-\definecolor{muted}{HTML}{5A6570}
-\definecolor{tile}{HTML}{EEF3F7}
-\definecolor{bandtext}{HTML}{CFE0EC}
+\definecolor{accent}{HTML}{17202A}   % ink: headings, names, dates
+\definecolor{accent2}{HTML}{1F55A6}  % links only (same blue as the website)
+\definecolor{muted}{HTML}{59636F}
+\definecolor{rule}{HTML}{C9D0D8}
 
 \hypersetup{
   colorlinks=true, urlcolor=accent2, linkcolor=accent2,
@@ -51,68 +48,48 @@
 \setlength{\parskip}{2pt}
 \setlength{\emergencystretch}{2em}
 
-% Section headings: accent label + thin rule
-\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[{\color{accent2}\vspace{1pt}\titlerule[0.8pt]}]
-\titlespacing*{\section}{0pt}{9pt}{4pt}
+% Section headings: plain bold serif over a hairline rule
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[{\color{rule}\vspace{1pt}\titlerule[0.4pt]}]
+\titlespacing*{\section}{0pt}{10pt}{4pt}
 
-\setlist[itemize]{leftmargin=1.1em,itemsep=2pt,topsep=2pt,parsep=0pt,partopsep=0pt,label={\color{accent2}\textbullet}}
+\setlist[itemize]{leftmargin=1.1em,itemsep=2pt,topsep=2pt,parsep=0pt,partopsep=0pt,label={\color{muted}\textbullet}}
 
 % \role{Title}{Dates}{Company}{Location}
 \newcommand{\role}[4]{%
-  {\large\bfseries #1}\hfill{\bfseries\color{accent} #2}\\
-  {\color{accent2}\bfseries #3}\hfill{\color{muted}\itshape #4}\par
+  {\bfseries #1}\hfill{\color{muted} #2}\\
+  {\itshape #3}\hfill{\color{muted}\itshape #4}\par
 }
-\newcommand{\skill}[2]{{\bfseries\color{accent}#1:} #2\par\vspace{1pt}}
+\newcommand{\skill}[2]{{\bfseries #1:} #2\par\vspace{1pt}}
 \newcommand{\stack}[1]{{\color{muted}\small\itshape Stack: #1}\par}
-
-% Impact tile
-\newcommand{\metric}[2]{%
-  {\setlength{\fboxsep}{5pt}\colorbox{tile}{\parbox[c][1.25cm][c]{\dimexpr0.25\textwidth-12pt}{\centering
-    {\Large\bfseries\color{accent}#1}\\[2pt]{\footnotesize\color{muted}#2}}}}}
 
 \begin{document}
 \RaggedRight
 \hyphenpenalty=10000
 \exhyphenpenalty=10000
 
-% =========================== HEADER BAND ===========================
-\vspace*{-1.62cm}
-\noindent\hspace*{-1.5cm}%
-{\setlength{\fboxsep}{0pt}\colorbox{accent}{\parbox{\paperwidth}{%
-  \vspace{14pt}%
-  \hspace*{1.5cm}%
-  \ifshowphoto
-    \begin{minipage}[c]{2.75cm}
-      \begin{tikzpicture}
-        \clip (0,0) circle (1.3cm);
-        \node at (0,0) {\includegraphics[width=2.6cm]{photo.jpg}};
-      \end{tikzpicture}
-    \end{minipage}\hspace{0.45cm}%
-    \begin{minipage}[c]{\dimexpr\textwidth-3.2cm}
-  \else
-    \begin{minipage}[c]{\textwidth}
-  \fi
-    \color{white}
-    {\fontsize{24}{28}\selectfont\bfseries Abuzar Zulfiqar}\par\vspace{4pt}
-    {\large\bfseries AI/ML Engineer}{\large\color{bandtext}~~|~~AI Agents, RAG \& LLM Automation~~|~~Azure \& AWS}\par\vspace{6pt}
-    \hypersetup{urlcolor=white}
-    {\small\color{bandtext}
-    Lahore, Pakistan \,·\, {\color{white}\bfseries Open to relocation} \,|\, +92 301 0202022 \,|\,
-    \href{mailto:abuzarzulfiqar18@gmail.com}{abuzarzulfiqar18@gmail.com}\\[2pt]
-    \href{https://abuzar18.github.io/}{abuzar18.github.io} \,|\,
-    \href{https://www.linkedin.com/in/abuzar-zulfiqar}{linkedin.com/in/abuzar-zulfiqar} \,|\,
-    \href{https://github.com/abuzar18}{github.com/abuzar18}\par}
-  \end{minipage}%
-  \vspace{14pt}%
-}}}
-\hypersetup{urlcolor=accent2}
-\vspace{8pt}
-
-% =========================== IMPACT STRIP ===========================
-\noindent\metric{30$\times$ faster}{p50: 126\,s $\rightarrow$ 4\,s on 1.24M records}\hfill
-\metric{25+}{production RAG assistants shipped}\hfill
-\metric{$-$35\%}{LLM API cost ($-$40\% latency)}\hfill
-\metric{60--70\%}{less drafting time via AI agents}\par
+% =========================== HEADER ===========================
+\ifshowphoto
+\begin{minipage}[c]{\dimexpr\textwidth-2.6cm}
+\else
+\begin{minipage}[c]{\textwidth}
+\fi
+  {\fontsize{22}{26}\selectfont\bfseries Abuzar Zulfiqar}\par\vspace{3pt}
+  {\large AI/ML Engineer}{\large\color{muted}, building AI agents, RAG and LLM automation on Azure and AWS}\par\vspace{5pt}
+  {\small\color{muted}Lahore, Pakistan. Open to relocation and remote work. \,|\, +92 301 0202022 \,|\, \href{https://abuzar18.github.io/}{abuzar18.github.io}\\[1pt]
+  \href{mailto:abuzarzulfiqar18@gmail.com}{abuzarzulfiqar18@gmail.com} \,|\,
+  \href{https://www.linkedin.com/in/abuzar-zulfiqar}{linkedin.com/in/abuzar-zulfiqar} \,|\,
+  \href{https://github.com/abuzar18}{github.com/abuzar18}\par}
+\end{minipage}%
+\ifshowphoto
+\hfill\begin{minipage}[c]{2.3cm}\raggedleft
+  \begin{tikzpicture}
+    \clip (0,0) circle (1.1cm);
+    \node at (0,0) {\includegraphics[width=2.2cm]{photo.jpg}};
+  \end{tikzpicture}
+\end{minipage}
+\fi
+\par\vspace{4pt}
+{\color{rule}\rule{\textwidth}{0.4pt}}\par
 
 % =========================== SUMMARY ===========================
 \section*{Summary}
@@ -120,7 +97,11 @@ AI/ML engineer with \textbf{3+ years} taking Generative AI from prototype to pro
 knowledge, financial research and healthcare-insurance workflows, now delivering independently for startups and SMBs. Builds AI agents and multi-agent workflows, RAG assistants
 and LLM data pipelines with Python, FastAPI, LangGraph, Azure OpenAI and AWS, and focuses on what
 keeps AI reliable and affordable in production: evaluation, grounding, PII redaction, idempotency,
-observability and cost control.
+observability and cost control.\par
+\vspace{3pt}
+\textbf{Selected results:} matching 30$\times$ faster (p50 126\,s $\rightarrow$ 4\,s on 1.24M records);
+25+ production RAG assistants shipped; LLM API cost $-$35\% and latency $-$40\%;
+60--70\% less drafting time with AI agents.
 
 % =========================== EXPERIENCE ===========================
 \section*{Experience}
@@ -157,7 +138,7 @@ observability and cost control.
 
 % =========================== COMMERCIAL PROJECTS ===========================
 \section*{Selected Commercial Projects}
-\newcommand{\project}[3]{{\bfseries #1}{\color{muted}\small\itshape~~·~~#3}\hfill{\color{accent2}\bfseries #2}\par}
+\newcommand{\project}[3]{{\bfseries #1}{\color{muted}\small\itshape~~·~~#3}\hfill{\color{muted} #2}\par}
 
 \project{AWS Data Pipeline \& Database Optimization}{Rolustech}{\href{https://abuzar18.github.io/projects/serverless-matching-30x/}{Case study}}
 \begin{itemize}
@@ -245,7 +226,7 @@ observability and cost control.
 
 % =========================== EDUCATION ===========================
 \section*{Education}
-\textbf{BS Computer Science}, FAST National University of Computer and Emerging Sciences (FAST-NUCES)\hfill{\bfseries\color{accent}2019 -- 2023}\par
+\textbf{BS Computer Science}, FAST National University of Computer and Emerging Sciences (FAST-NUCES)\hfill{\color{muted}2019 -- 2023}\par
 
 % =========================== CERTIFICATIONS ===========================
 \section*{Certifications}
