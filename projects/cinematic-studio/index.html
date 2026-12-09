@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinematic Studio: Idea to Short Film on an 8 GB GPU | Abuzar Zulfiqar</title>
+  <meta name="description" content="The orchestration layer around a local video engine: an LLM writer fallback chain, crash-safe overnight renders and measured root-cause fixes for faces that drift between shots.">
+  <meta name="author" content="Abuzar Zulfiqar">
+  <meta name="theme-color" content="#07110f">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://abuzar18.github.io/projects/cinematic-studio/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cinematic Studio: Idea to Short Film on an 8 GB GPU | Abuzar Zulfiqar">
+  <meta property="og:description" content="The orchestration layer around a local video engine: an LLM writer fallback chain, crash-safe overnight renders and measured root-cause fixes for faces that drift between shots.">
+  <meta property="og:url" content="https://abuzar18.github.io/projects/cinematic-studio/">
+  <meta property="og:image" content="https://abuzar18.github.io/assets/og-abuzar-zulfiqar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/pages.css?v=20261123-2">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Cinematic Studio: Idea to Short Film on an 8 GB GPU", "headline": "Cinematic Studio: Idea to Short Film on an 8 GB GPU", "description": "The orchestration layer around a local video engine: an LLM writer fallback chain, crash-safe overnight renders and measured root-cause fixes for faces that drift between shots.", "url": "https://abuzar18.github.io/projects/cinematic-studio/", "author": {"@type": "Person", "@id": "https://abuzar18.github.io/#person", "name": "Abuzar Zulfiqar", "url": "https://abuzar18.github.io/"}, "creator": {"@type": "Person", "@id": "https://abuzar18.github.io/#person", "name": "Abuzar Zulfiqar", "url": "https://abuzar18.github.io/"}, "keywords": "Python, LTX-2.5, ComfyUI, Claude, Gemini, Ollama, video generation, LLM review, face recognition", "dateModified": "2026-12-09"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abuzar18.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://abuzar18.github.io/projects/"}, {"@type": "ListItem", "position": 3, "name": "Cinematic Studio: Idea to Short Film on an 8 GB GPU", "item": "https://abuzar18.github.io/projects/cinematic-studio/"}]}, {"@type": "Person", "@id": "https://abuzar18.github.io/#person", "name": "Abuzar Zulfiqar", "url": "https://abuzar18.github.io/"}]}</script>
+</head>
+<body>
+  <header class="pg-header">
+    <a class="pg-brand" href="../../"><span class="pg-mark">AZ</span> Abuzar Zulfiqar</a>
+    <nav aria-label="Primary">
+      <a href="../../projects/">Case studies</a>
+      <a href="../../blog/">Writing</a>
+      <a href="../../hire-ai-engineer/">Hire</a>
+      <a class="pg-cta" href="mailto:abuzarzulfiqar18@gmail.com">Get in touch ↗</a>
+    </nav>
+  </header>
+  <main class="pg-main">
+    <article class="pg-article">
+      <p class="pg-kicker">Personal R&amp;D · Multi-model pipeline</p>
+      <h1>Cinematic Studio: Idea to Short Film on an 8 GB GPU</h1>
+      <p class="pg-lede">The orchestration layer around a local video engine: it plans a film with an LLM writer, renders it overnight, survives crashes, finds why faces drift between shots by measuring them, and fixes the cause instead of re-rolling.</p>
+      <p class="pg-meta">Personal R&amp;D project · open source · by <a href="../../">Abuzar Zulfiqar</a></p>
+      <div class="pg-metrics"><div class="pg-metric"><strong>8 GB</strong><span>GPU, 32 GB RAM</span></div><div class="pg-metric"><strong>4 writers</strong><span>automatic fallback chain</span></div><div class="pg-metric"><strong>12 → 0</strong><span>shots failing the prompt check</span></div><div class="pg-metric"><strong>209</strong><span>unit tests</span></div></div>
+      <h2>The problem</h2>
+      <p>One idea or script in, a finished short film out: real motion, spoken dialogue with lip sync, sound, subtitles and a vertical copy, all rendered on one consumer GPU. The video and image models and the rendering engine are open-source work by others (the <a href="https://github.com/harlixay7/Kinoloom" rel="noreferrer">Kinoloom</a> engine, LTX-2.5, Qwen-Image). What I built is the driver around them: about 11,000 lines of standard-library Python that plans, watches, checks, repairs and finishes each film.</p>
+      <p>The constraint was hardware and time. A shot takes about six minutes on this card, a film is hours, and the engine was written for twice the memory this machine has.</p>
+      <h2>How a film is made</h2>
+      <ol>
+        <li>An LLM writer turns the idea into a story and a shot list. A local bridge serves the Claude and ChatGPT command-line tools as an OpenAI-style endpoint, so the engine can use an existing subscription without an API key.</li>
+        <li>Code checks the shot list against fixed rules and sends only the failing shots back to the writer with the named problem.</li>
+        <li>Cast pictures are made for each person, scored for likeness, and kept only above a threshold.</li>
+        <li>A vision model checks every opening frame against each person's photo before rendering starts.</li>
+        <li>The engine renders; the driver polls, frees memory between stages and records progress in a state file, so a crash, a reboot or a closed window resumes where it stopped.</li>
+        <li>After rendering: a faces check, targeted repairs, a fast cut timed to the spoken words, a vertical copy that follows faces, and optional dubbing into Urdu, Hindi, Punjabi, English or Arabic over the same picture.</li>
+      </ol>
+      <h2>What broke and what fixed it</h2>
+      <p><strong>Faces drifted between shots.</strong> Re-rendering did not help. Instead of trying more seeds, I measured every shot against the real photos with a face-recognition model and read the prompts the renderer actually received. Three causes showed up. The video model held the person's face only on the first frame and the second, higher-resolution pass had no reference at all. The engine's own face check looked at the last five frames and passed if any face matched any cast member, so one person turning into another passed. And a re-render reused the same prompt with a new seed, which is why nothing changed. The fix pins the opening frame, checks each person against their own photo at five moments in every shot, labels each failure by cause (wrong first frame, duplicated person, drift, missing person) and rewrites only those shots with the engine's full context. Repairs are capped, and a shot that still fails is reported, never looped on.</p>
+      <p><strong>"No glasses" produced glasses.</strong> The video model runs with no negative prompt, so every noun in the prompt tends to be drawn. 76 prompts said "no glasses" and the character wore glasses; prompts that said "no name or text" got names stitched on clothes. The writer rules and the code now describe only what should be there, and a check removes "no X" clauses the writer leaves in.</p>
+      <p><strong>The writer did the minimum.</strong> The engine's built-in story prompt was written for fantasy action, and our rules fought it, so scripts came back flat: "gives a confident slight nod". New performance rules, a body-language library and a worked example, checked in code, took a test story from 12 of 18 shots failing the check to 0 with Claude. With the weakest writer, a small local model, one repair round went from 12 to 5, after repairs were split into one short request per shot.</p>
+      <h2>Key decisions</h2>
+      <ul>
+        <li><strong>Fallback chain for writers.</strong> Claude, then ChatGPT, then Gemini, then a local model. A usage limit or a closed window pauses the film and moves down the chain instead of failing an overnight run.</li>
+        <li><strong>A reviewer must quote its evidence.</strong> An LLM reviewer reads the story and the shot prompts against a checklist, and a finding only counts if it quotes at least eight words from the material. A weaker reviewer invented problems and "fixed" correct shots, so the reviewer is the strongest model available and a rewrite is kept only if the code checks do not get worse.</li>
+        <li><strong>Prevent before repairing.</strong> Checking frames before the render costs seconds; repairing after costs hours. Most effort went into the checks before rendering, with the face fixer kept as a safety net.</li>
+        <li><strong>Make 32 GB work.</strong> Memory-mapped weights, a 64 GB page file, one model on the GPU at a time and freeing idle engine parts let the 64 GB design run on half the memory.</li>
+      </ul>
+      <h2>How it is tested</h2>
+      <p>209 unit tests run on the standard library alone. In a Linux sandbox 208 pass; the one failure checks a Windows drive path. Each fix in the project log records what was measured before and after, and what is not tested yet. Honest status: identity still depends on the model's random draw, and some fixes have only been tested on single shots, not a full film.</p>
+      <h2>Responsible use</h2>
+      <p>Films can use real people from photos, so the tool is meant for people who have agreed to it, and published videos should be labelled as AI-generated. Some model licences restrict regions or commercial use; the setup states them and asks for confirmation before downloading.</p>
+      <h2>Stack</h2>
+      <ul class="pg-tags"><li>Python (stdlib)</li><li>Kinoloom</li><li>LTX-2.5</li><li>Qwen-Image</li><li>ComfyUI</li><li>Claude / Codex CLI</li><li>Gemini</li><li>Ollama</li><li>faster-whisper</li><li>ffmpeg</li><li>ArcFace</li></ul>
+      <p><a class="pg-btn" href="https://github.com/abuzar18/cinematic-studio" rel="noreferrer">View the code on GitHub ↗</a></p>
+    </article>
+  </main>
+  <footer class="pg-footer">
+    <p>Abuzar Zulfiqar · AI/ML Engineer · Lahore, Pakistan · open to relocation</p>
+    <p><a href="https://github.com/abuzar18" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/abuzar-zulfiqar/" rel="me">LinkedIn</a> · <a href="https://www.upwork.com/freelancers/abuzarz4" rel="me">Upwork</a> · <a href="https://dev.to/abuzar18" rel="me">DEV</a> · <a href="https://medium.com/@abuzarzulfiqar18" rel="me">Medium</a> · <a href="https://abuzar18.hashnode.dev/" rel="me">Hashnode</a> · <a href="mailto:abuzarzulfiqar18@gmail.com">abuzarzulfiqar18@gmail.com</a> · <a href="../../assets/Abuzar-Zulfiqar-CV.pdf">CV (PDF)</a></p>
+  </footer>
+</body>
+</html>
