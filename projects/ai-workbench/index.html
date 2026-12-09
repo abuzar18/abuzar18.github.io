@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Workbench: One Assistant for a Desktop's AI Tools | Abuzar Zulfiqar</title>
+  <meta name="description" content="A Windows voice and text assistant that routes each request to the cheapest path, runs tasks in isolated processes and makes small local models dependable enough to drive real tools.">
+  <meta name="author" content="Abuzar Zulfiqar">
+  <meta name="theme-color" content="#07110f">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://abuzar18.github.io/projects/ai-workbench/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI Workbench: One Assistant for a Desktop's AI Tools | Abuzar Zulfiqar">
+  <meta property="og:description" content="A Windows voice and text assistant that routes each request to the cheapest path, runs tasks in isolated processes and makes small local models dependable enough to drive real tools.">
+  <meta property="og:url" content="https://abuzar18.github.io/projects/ai-workbench/">
+  <meta property="og:image" content="https://abuzar18.github.io/assets/og-abuzar-zulfiqar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/pages.css?v=20261123-2">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "AI Workbench: One Assistant for a Desktop's AI Tools", "headline": "AI Workbench: One Assistant for a Desktop's AI Tools", "description": "A Windows voice and text assistant that routes each request to the cheapest path, runs tasks in isolated processes and makes small local models dependable enough to drive real tools.", "url": "https://abuzar18.github.io/projects/ai-workbench/", "author": {"@type": "Person", "@id": "https://abuzar18.github.io/#person", "name": "Abuzar Zulfiqar", "url": "https://abuzar18.github.io/"}, "creator": {"@type": "Person", "@id": "https://abuzar18.github.io/#person", "name": "Abuzar Zulfiqar", "url": "https://abuzar18.github.io/"}, "keywords": "Python, Ollama, MCP, Playwright, ComfyUI, AI agents, multi-agent orchestration, evals", "dateModified": "2026-12-09"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abuzar18.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://abuzar18.github.io/projects/"}, {"@type": "ListItem", "position": 3, "name": "AI Workbench: One Assistant for a Desktop's AI Tools", "item": "https://abuzar18.github.io/projects/ai-workbench/"}]}, {"@type": "Person", "@id": "https://abuzar18.github.io/#person", "name": "Abuzar Zulfiqar", "url": "https://abuzar18.github.io/"}]}</script>
+</head>
+<body>
+  <header class="pg-header">
+    <a class="pg-brand" href="../../"><span class="pg-mark">AZ</span> Abuzar Zulfiqar</a>
+    <nav aria-label="Primary">
+      <a href="../../projects/">Case studies</a>
+      <a href="../../blog/">Writing</a>
+      <a href="../../hire-ai-engineer/">Hire</a>
+      <a class="pg-cta" href="mailto:abuzarzulfiqar18@gmail.com">Get in touch ↗</a>
+    </nav>
+  </header>
+  <main class="pg-main">
+    <article class="pg-article">
+      <p class="pg-kicker">Personal R&amp;D · AI agents</p>
+      <h1>AI Workbench: One Assistant That Runs a Desktop's AI Tools</h1>
+      <p class="pg-lede">A voice and text assistant for Windows that routes each request to the cheapest path that can do it, runs every task in its own process, and makes small local models dependable enough to drive real tools.</p>
+      <p class="pg-meta">Personal R&amp;D project · open source · by <a href="../../">Abuzar Zulfiqar</a></p>
+      <div class="pg-metrics"><div class="pg-metric"><strong>11</strong><span>agents, 104 registered tools</span></div><div class="pg-metric"><strong>5 tiers</strong><span>routing, cheapest first</span></div><div class="pg-metric"><strong>382</strong><span>automated tests</span></div><div class="pg-metric"><strong>Local first</strong><span>optional cloud brain</span></div></div>
+      <h2>The problem</h2>
+      <p>I wanted one place to ask for things in plain language, in English or Roman Urdu, and have the work done on my own machine: edit a video, research a question with sources, pull a table out of a website, change a Windows setting, call GitHub or Notion. Most assistants either answer in text and stop, or send everything to the cloud.</p>
+      <p>The constraint was the hardware: an 8 GB GPU, where the model that can run fast is a small one, and small models fail in predictable ways. They lose track of long instructions, invent tool results and break JSON.</p>
+      <h2>How a request flows</h2>
+      <ol>
+        <li><strong>Built-in skill.</strong> Pattern rules handle common commands ("next song", "open Wi-Fi settings") in milliseconds with no model call.</li>
+        <li><strong>Learned skill.</strong> Commands the assistant has built before are matched by phrase and replayed.</li>
+        <li><strong>New short command.</strong> The model writes a plan once, over a fixed list of safe actions, runs it and saves it. The next time it is instant.</li>
+        <li><strong>Quick reply.</strong> Short questions get an answer without starting a job.</li>
+        <li><strong>Agent job.</strong> Everything else becomes a job in its own process, with a router that picks the agent and the model size.</li>
+      </ol>
+      <p>Long, multi-part requests go to a team: a planner splits the work, a prompt engineer writes a brief per subtask, specialists run in parallel, a reviewer scores the results and sends weak parts back once, and a synthesizer writes the answer.</p>
+      <h2>Key decisions</h2>
+      <ul>
+        <li><strong>Cheapest path first.</strong> A model call is the most expensive and least predictable step, so the router tries rules and saved skills before it. Most everyday commands never touch a model.</li>
+        <li><strong>Saved skills are data, not code.</strong> A learned skill is a plan over a fixed set of actions. That makes it safe to replay and easy to delete. Generated code would have been more flexible and much harder to trust.</li>
+        <li><strong>One process per task.</strong> Tasks run in parallel and a crash in one cannot take the others down. The cost is start-up time per task, which is small next to model latency.</li>
+        <li><strong>Team mode only when it pays.</strong> A three-part research task took 320 seconds in team mode. That is worth it for big requests and wasteful for small ones, so a check decides which path a request takes.</li>
+        <li><strong>Local by default, cloud by capability.</strong> A cloud provider (Gemini, OpenAI, Groq, OpenRouter and others) can take over the thinking, but every feature first asks what that provider can do and falls back to a local route when it cannot. Tools always run on the machine.</li>
+      </ul>
+      <h2>Making small models dependable</h2>
+      <p>Most of the engineering went here, because this is where small models break:</p>
+      <ul>
+        <li>Plans, reviews and checks use JSON Schema structured outputs, with a fallback and an empty result on failure instead of a crash.</li>
+        <li>Each agent gets worked examples of correct runs, which helps a small model more than abstract rules do.</li>
+        <li>The context window is 6,144 tokens, so tools are filtered per task (an agent's core tools plus the ones the task names, 16 at most) and a test keeps every agent's prompt under about 4,500 tokens.</li>
+        <li>Before a task, similar past tasks are summarised: which tools worked and which errors to avoid.</li>
+        <li>Web research queries five search engines in parallel, re-checks every redirect against private network addresses, and falls back to a headless browser for pages that need JavaScript. A written research guide took a benchmark shopping task from 2 good answers in 10 to 8 in 10.</li>
+      </ul>
+      <h2>How it is tested</h2>
+      <p>382 automated tests cover routing, agents, tools, MCP connectors, the UI and job handling. In a clean Linux sandbox 378 pass; the 4 that fail need the optional speech libraries the Windows install adds. An evaluation command runs real tasks after every change and scores them on the tools called, the files written, the words in the answer and the time taken. One of them asks whether a file exists that was never made, to catch the assistant claiming work it did not do.</p>
+      <h2>Limits I would tell a client about</h2>
+      <ul>
+        <li>It is a single-user tool for my own machine. It acts without confirmation prompts by design, limited only by a permissions panel. A business version would need approval gates and audit logs, which is what my <a href="https://github.com/abuzar18/agentic-ai-control-plane" rel="noreferrer">Agentic AI Control Plane</a> reference covers.</li>
+        <li>A 4B model is still weak at long reviews and reading screens, so those tasks move to a larger model.</li>
+        <li>Some paths are built but not yet verified on real hardware, such as local video generation and some cloud speech services. The project report lists them.</li>
+      </ul>
+      <h2>Stack</h2>
+      <ul class="pg-tags"><li>Python</li><li>Ollama</li><li>MCP</li><li>Playwright</li><li>ComfyUI</li><li>ffmpeg</li><li>faster-whisper</li><li>Gemini / OpenAI APIs</li><li>Windows UI Automation</li></ul>
+      <p><a class="pg-btn" href="https://github.com/abuzar18/ai-workbench" rel="noreferrer">View the code on GitHub ↗</a></p>
+    </article>
+  </main>
+  <footer class="pg-footer">
+    <p>Abuzar Zulfiqar · AI/ML Engineer · Lahore, Pakistan · open to relocation</p>
+    <p><a href="https://github.com/abuzar18" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/abuzar-zulfiqar/" rel="me">LinkedIn</a> · <a href="https://www.upwork.com/freelancers/abuzarz4" rel="me">Upwork</a> · <a href="https://dev.to/abuzar18" rel="me">DEV</a> · <a href="https://medium.com/@abuzarzulfiqar18" rel="me">Medium</a> · <a href="https://abuzar18.hashnode.dev/" rel="me">Hashnode</a> · <a href="mailto:abuzarzulfiqar18@gmail.com">abuzarzulfiqar18@gmail.com</a> · <a href="../../assets/Abuzar-Zulfiqar-CV.pdf">CV (PDF)</a></p>
+  </footer>
+</body>
+</html>
