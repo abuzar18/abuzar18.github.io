@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open-Source AI Engineering: Agents, RAG and MLOps References | Abuzar Zulfiqar</title>
+  <meta name="description" content="Public repositories by Abuzar Zulfiqar: self-correcting RAG on Llama, a multi-agent desktop assistant, an agent control plane, an AWS MLOps platform and the scripts behind his writing.">
+  <meta name="author" content="Abuzar Zulfiqar">
+  <meta name="theme-color" content="#FAFBFC">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://abuzar18.github.io/open-source/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Open-Source AI Engineering: Agents, RAG and MLOps References | Abuzar Zulfiqar">
+  <meta property="og:description" content="Public repositories by Abuzar Zulfiqar: self-correcting RAG on Llama, a multi-agent desktop assistant, an agent control plane, an AWS MLOps platform and the scripts behind his writing.">
+  <meta property="og:url" content="https://abuzar18.github.io/open-source/">
+  <meta property="og:image" content="https://abuzar18.github.io/assets/og-abuzar-zulfiqar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/pages.css?v=20261209-2">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://abuzar18.github.io/open-source/#webpage", "url": "https://abuzar18.github.io/open-source/", "name": "Open-source AI engineering by Abuzar Zulfiqar", "author": {"@id": "https://abuzar18.github.io/#person"}, "isPartOf": {"@id": "https://abuzar18.github.io/#website"}, "hasPart": [{"@type": "SoftwareSourceCode", "name": "Llama Agentic RAG", "codeRepository": "https://github.com/abuzar18/llama-agentic-rag", "description": "Self-correcting RAG on local Llama models: relevance grading, query rewrite, cited answers and a groundedness check that turns unsupported answers into \"I don\"t know\". Ships with an LLM-as-judge evaluation harness, a FastAPI service and an MCP server.", "author": {"@id": "https://abuzar18.github.io/#person"}}, {"@type": "SoftwareSourceCode", "name": "AI Workbench", "codeRepository": "https://github.com/abuzar18/ai-workbench", "description": "A voice and text assistant that drives local AI tools on one Windows machine. Requests go to the cheapest path that can handle them, from rules with no model call up to a planner, parallel specialists and a reviewer. Every task runs in its own process, and small local models get structured outputs, tool filtering and evals so they can be trusted with real tools. 11 agents, 100+ tools, 382 tests.", "author": {"@id": "https://abuzar18.github.io/#person"}}, {"@type": "SoftwareSourceCode", "name": "Cinematic Studio", "codeRepository": "https://github.com/abuzar18/cinematic-studio", "description": "The orchestration layer that turns an idea into a short film on an 8 GB GPU: an LLM writer with a four-provider fallback chain, renders that resume after a crash, and face checks that measure why identity drifts between shots and fix the cause instead of re-rolling. A test story went from 12 of 18 failing shots to 0.", "author": {"@id": "https://abuzar18.github.io/#person"}}, {"@type": "SoftwareSourceCode", "name": "Agentic AI Control Plane", "codeRepository": "https://github.com/abuzar18/agentic-ai-control-plane", "description": "A safety layer for business agents: risk policies, human approval gates, idempotent execution and typed audit events.", "author": {"@id": "https://abuzar18.github.io/#person"}}, {"@type": "SoftwareSourceCode", "name": "AWS MLOps Reference Platform", "codeRepository": "https://github.com/abuzar18/aws-mlops-reference-platform", "description": "Release promotion gates, drift measurement, immutable artifacts, inference health checks and core AWS infrastructure as code.", "author": {"@id": "https://abuzar18.github.io/#person"}}, {"@type": "SoftwareSourceCode", "name": "Production AI Systems Blueprint", "codeRepository": "https://github.com/abuzar18/production-ai-systems-blueprint", "description": "A model-independent reference for evidence-backed AI workflows with explicit state, citation verification, health checks, structured logging and observable API contracts.", "author": {"@id": "https://abuzar18.github.io/#person"}}, {"@type": "SoftwareSourceCode", "name": "Production AI Notes", "codeRepository": "https://github.com/abuzar18/production-ai-notes", "description": "The runnable scripts behind the numbers in my writing: how agent context cost grows with steps, what parallel fan-out does to tail latency, how wide an eval pass rate really is, and when long-context pricing doubles a call. Every figure can be rerun.", "author": {"@id": "https://abuzar18.github.io/#person"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abuzar18.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Open source", "item": "https://abuzar18.github.io/open-source/"}]}]}</script>
+</head>
+<body>
+  <header class="pg-header">
+    <a class="pg-brand" href="../">Abuzar Zulfiqar</a>
+    <nav aria-label="Primary">
+      <a href="../projects/">Work</a>
+      <a href="../blog/">Writing</a>
+      <a href="../open-source/" aria-current="page">Open source</a>
+      <a href="../about/">About</a>
+      <a href="../cv/">CV</a>
+      <a href="../hire-ai-engineer/">Work with me</a>
+    </nav>
+  </header>
+  <main class="pg-main">
+    <article>
+      <h1>Open source</h1>
+      <p class="pg-lede">Client code stays private, so I build public reference systems that show how I work: the same controls, evaluation and failure handling, on code anyone can read and run.</p>
+      <section class="row">
+        <h2>Repositories</h2>
+        <div><h3><a href="https://github.com/abuzar18/llama-agentic-rag">Llama Agentic RAG</a></h3><p>Self-correcting RAG on local Llama models: relevance grading, query rewrite, cited answers and a groundedness check that turns unsupported answers into &ldquo;I don&rsquo;t know&rdquo;. Ships with an LLM-as-judge evaluation harness, a FastAPI service and an MCP server.</p><p class="small">LangGraph, LangChain, Ollama, FastAPI, MCP, Docker. <a href="https://github.com/abuzar18/llama-agentic-rag">Repository</a>, <a href="../projects/llama-agentic-rag/">case study</a></p><h3><a href="https://github.com/abuzar18/ai-workbench">AI Workbench</a></h3><p>A voice and text assistant that drives local AI tools on one Windows machine. Requests go to the cheapest path that can handle them, from rules with no model call up to a planner, parallel specialists and a reviewer. Every task runs in its own process, and small local models get structured outputs, tool filtering and evals so they can be trusted with real tools. 11 agents, 100+ tools, 382 tests.</p><p class="small">Python, Ollama, MCP, Playwright, ComfyUI. <a href="https://github.com/abuzar18/ai-workbench">Repository</a>, <a href="../projects/ai-workbench/">case study</a></p><h3><a href="https://github.com/abuzar18/cinematic-studio">Cinematic Studio</a></h3><p>The orchestration layer that turns an idea into a short film on an 8 GB GPU: an LLM writer with a four-provider fallback chain, renders that resume after a crash, and face checks that measure why identity drifts between shots and fix the cause instead of re-rolling. A test story went from 12 of 18 failing shots to 0.</p><p class="small">Python, LTX-2.5, ComfyUI, Claude, Gemini, Ollama. <a href="https://github.com/abuzar18/cinematic-studio">Repository</a>, <a href="../projects/cinematic-studio/">case study</a></p><h3><a href="https://github.com/abuzar18/agentic-ai-control-plane">Agentic AI Control Plane</a></h3><p>A safety layer for business agents: risk policies, human approval gates, idempotent execution and typed audit events.</p><p class="small">FastAPI, Docker, human-in-the-loop. <a href="https://github.com/abuzar18/agentic-ai-control-plane">Repository</a></p><h3><a href="https://github.com/abuzar18/aws-mlops-reference-platform">AWS MLOps Reference Platform</a></h3><p>Release promotion gates, drift measurement, immutable artifacts, inference health checks and core AWS infrastructure as code.</p><p class="small">AWS, CloudFormation, CI/CD. <a href="https://github.com/abuzar18/aws-mlops-reference-platform">Repository</a></p><h3><a href="https://github.com/abuzar18/production-ai-systems-blueprint">Production AI Systems Blueprint</a></h3><p>A model-independent reference for evidence-backed AI workflows with explicit state, citation verification, health checks, structured logging and observable API contracts.</p><p class="small">Python, FastAPI, Docker, CI/CD. <a href="https://github.com/abuzar18/production-ai-systems-blueprint">Repository</a></p><h3><a href="https://github.com/abuzar18/production-ai-notes">Production AI Notes</a></h3><p>The runnable scripts behind the numbers in my writing: how agent context cost grows with steps, what parallel fan-out does to tail latency, how wide an eval pass rate really is, and when long-context pricing doubles a call. Every figure can be rerun.</p><p class="small">Python. <a href="https://github.com/abuzar18/production-ai-notes">Repository</a></p></div>
+      </section>
+      <section class="row">
+        <h2>AWS reference architecture</h2>
+        <div>
+          <p>The <a href="https://github.com/abuzar18/aws-mlops-reference-platform">AWS MLOps Reference Platform</a> implements a release-gated inference platform with observable failure paths. The compute layer can be ECS and Fargate, Lambda or managed inference, depending on the workload.</p>
+          <h3>Runtime path</h3>
+          <ol>
+            <li>Business apps (web, CRM, internal tools) call over HTTPS.</li>
+            <li>API Gateway handles auth, limits and routing.</li>
+            <li>A FastAPI service validates requests and adds trace IDs.</li>
+            <li>Amazon SQS buffers work with retries and backpressure.</li>
+            <li>Inference workers run from an immutable image.</li>
+          </ol>
+          <h3>Release path</h3>
+          <ol>
+            <li>GitHub Actions tests, builds and scans.</li>
+            <li>A promotion policy checks accuracy, latency and drift.</li>
+            <li>Approved images go to Amazon ECR, scanned on push.</li>
+            <li>Artifacts are stored encrypted and versioned in Amazon S3.</li>
+          </ol>
+          <p>Amazon CloudWatch carries structured logs, release metrics and alarms. Failed messages land in an SQS dead-letter queue to alert, inspect and replay.</p>
+        </div>
+      </section>
+      <section class="row">
+        <h2>Core stack</h2>
+        <div><p>Python, FastAPI, LangGraph, LangChain, Ollama, MCP, Claude, Azure OpenAI, AWS, Docker, Kubernetes, PostgreSQL, Redis, Pydantic, PyTorch, GitHub Actions and n8n.</p></div>
+      </section>
+    </article>
+  </main>
+  <footer class="pg-footer">
+    <p>Abuzar Zulfiqar, AI/ML engineer in Lahore, Pakistan. Open to relocation and remote work.</p>
+    <p><a href="mailto:abuzarzulfiqar18@gmail.com">abuzarzulfiqar18@gmail.com</a>. <a href="../assets/Abuzar-Zulfiqar-CV.pdf">CV as PDF</a>. <a href="../llms.txt">llms.txt</a></p>
+    <ul class="ft-links"><li><a href="https://github.com/abuzar18" rel="me">GitHub</a></li><li><a href="https://www.linkedin.com/in/abuzar-zulfiqar/" rel="me">LinkedIn</a></li><li><a href="https://www.upwork.com/freelancers/abuzarz4" rel="me">Upwork</a></li><li><a href="https://dev.to/abuzar18" rel="me">DEV</a></li><li><a href="https://medium.com/@abuzarzulfiqar18" rel="me">Medium</a></li><li><a href="https://abuzar18.hashnode.dev/" rel="me">Hashnode</a></li><li><a href="https://www.kaggle.com/abuzarzulfiqar" rel="me">Kaggle</a></li></ul>
+  </footer>
+</body>
+</html>
